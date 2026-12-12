@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iza Caldeira · Corretora de Imóveis</title>
+<meta name="description" content="Iza Caldeira, corretora de imóveis. Apartamentos na planta e assessoria completa, do primeiro contato à assinatura do contrato. Sonhe, eu te ajudo a realizar!">
+<meta property="og:title" content="Iza Caldeira · Corretora de Imóveis">
+<meta property="og:description" content="Sonhe, eu te ajudo a realizar! Apartamentos na planta e assessoria completa.">
+<meta property="og:image" content="assets/iza-retrato.jpg">
+<meta name="theme-color" content="#16110e">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316110e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23d8b48c' text-anchor='middle'%3EIC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#16110e; --bg-2:#1f1814; --bg-3:#2a211b;
+    --gold:#d8b48c; --gold-2:#e9d1b3; --gold-dk:#a9825d;
+    --cream:#f4ece3; --muted:#bfb1a3; --line:rgba(216,180,140,.22);
+    --radius:18px; --max:1180px;
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --script:"Great Vibes",cursive;
+    --sans:"Montserrat",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:var(--sans);background:var(--bg);color:var(--cream);line-height:1.65;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(100% - 40px,var(--max));margin-inline:auto}
+  .eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1}
+  h2{font-size:clamp(2rem,4.4vw,3.1rem);margin:.4rem 0 1rem}
+  .script{font-family:var(--script);color:var(--gold);font-weight:400}
+  .lead{color:var(--muted);max-width:60ch}
+  section{padding:clamp(70px,10vw,120px) 0}
+  .center{text-align:center}.center .lead{margin-inline:auto}
+  .rule{width:64px;height:1px;background:var(--gold);margin:1.2rem 0}
+  .center .rule{margin-inline:auto}
+
+  /* Marcador de conteúdo que a Iza precisa enviar */
+  .ph{background:rgba(216,180,140,.12);border:1px dashed var(--gold);color:var(--gold-2);border-radius:6px;padding:0 .35em;font-style:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .hero-grid>*,.about-grid>*,.diff-grid>*,.contact-grid>*{min-width:0}
+  .ph-tag{display:inline-block;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;border:1px dashed var(--gold);color:var(--gold);border-radius:99px;padding:.2rem .65rem;margin-bottom:.9rem}
+
+  /* Botões */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;border-radius:99px;padding:.95rem 1.6rem;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;transition:transform .25s,box-shadow .25s,background .25s,color .25s;cursor:pointer;border:0;font-family:var(--sans)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold) 55%,var(--gold-dk));color:#1b1410;box-shadow:0 10px 30px -10px rgba(216,180,140,.6)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(216,180,140,.75)}
+  .btn-ghost{border:1px solid var(--line);color:var(--cream)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* Cabeçalho */
+  header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s,padding .3s;padding:18px 0}
+  header::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:rgba(22,17,14,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+  header.scrolled{padding:10px 0}
+  header.scrolled::before{opacity:1}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;flex-direction:column;line-height:1}
+  .brand .name{font-family:var(--script);font-size:2rem;color:var(--gold)}
+  .brand small{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .menu{display:flex;gap:28px;list-style:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+  .menu a{color:var(--muted);transition:color .2s}.menu a:hover{color:var(--gold)}
+  .nav .btn{padding:.7rem 1.2rem;font-size:.72rem}
+  .burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;color:var(--gold);cursor:pointer}
+  .burger span{display:block;width:20px;height:1.5px;background:currentColor;margin:5px auto;transition:.3s}
+
+  /* Hero */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 70px;background:
+      radial-gradient(900px 600px at 85% 20%,rgba(216,180,140,.13),transparent 60%),
+      radial-gradient(700px 500px at 0% 100%,rgba(169,130,93,.12),transparent 60%),var(--bg)}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,80px);align-items:center}
+  .hero h1{font-size:clamp(2.6rem,6.2vw,4.8rem);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+  .hero h1 .script{display:block;text-transform:none;letter-spacing:0;font-size:1.55em;line-height:.9;margin-top:.1em}
+  .hero .sub{font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-2);margin:1.6rem 0 .4rem}
+  .hero p.lead{margin-top:.6rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:2rem}
+  .creci{margin-top:1.6rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .portrait{position:relative;justify-self:center;width:min(100%,430px)}
+  .portrait::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--gold);border-radius:220px 220px var(--radius) var(--radius);opacity:.6}
+  .portrait img{position:relative;border-radius:200px 200px var(--radius) var(--radius);aspect-ratio:425/600;object-fit:cover;object-position:top;width:100%;height:auto;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+  .portrait .badge{position:absolute;left:-28px;bottom:36px;background:rgba(31,24,20,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -20px #000}
+  .badge .ic{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#1b1410;display:grid;place-items:center;flex:none}
+  .badge .ic svg{width:20px;height:20px}
+  .badge b{display:block;font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--cream)}
+  .badge span{font-size:.72rem;color:var(--muted)}
+
+  .perks{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:3rem;padding-top:1.6rem;gap:10px}
+  .perk{display:flex;gap:12px;align-items:center;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2);line-height:1.4}
+  .perk svg{width:26px;height:26px;color:var(--gold);flex:none}
+
+  /* Cards genéricos */
+  .card{background:linear-gradient(180deg,var(--bg-2),var(--bg));border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:transform .3s,border-color .3s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(216,180,140,.5)}
+  .icon-circle{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--gold-2),var(--gold-dk));color:#1b1410;display:grid;place-items:center;margin-bottom:20px}
+  .icon-circle svg{width:28px;height:28px}
+  .card h3{font-size:1.5rem;margin-bottom:.5rem}
+  .card p{color:var(--muted);font-size:.93rem}
+
+  /* Sobre */
+  .about{background:var(--bg-2)}
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,6vw,80px);align-items:center}
+  .about-photo{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5}
+  .about-photo img{width:100%;height:100%;object-fit:cover;object-position:center 15%;filter:saturate(.9)}
+  .about-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(22,17,14,.85))}
+  .about-photo .quote{position:absolute;z-index:1;left:24px;right:24px;bottom:22px;font-family:var(--script);font-size:clamp(1.8rem,3vw,2.3rem);color:var(--gold-2);line-height:1.1}
+  .about p{color:var(--muted);margin-bottom:1rem}
+  .checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:1.6rem 0 2rem}
+  .checks li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--cream)}
+  .checks svg{width:18px;height:18px;color:var(--gold);flex:none;margin-top:4px}
+
+  /* Serviços */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:3rem}
+
+  /* Passos */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:3rem;counter-reset:s;position:relative}
+  .steps::before{content:"";position:absolute;top:28px;left:12%;right:12%;height:1px;background:var(--line)}
+  .step{text-align:center;position:relative}
+  .step .num{width:56px;height:56px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--gold);font-family:var(--serif);font-size:1.4rem;color:var(--gold);position:relative}
+  .step h3{font-size:1.3rem;margin-bottom:.3rem}
+  .step p{color:var(--muted);font-size:.88rem}
+
+  /* Imóveis */
+  .listings{background:var(--bg-2)}
+  .prop{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .prop .thumb{aspect-ratio:16/11;position:relative;display:grid;place-items:center;background:
+      linear-gradient(135deg,rgba(216,180,140,.16),rgba(22,17,14,.2)),repeating-linear-gradient(45deg,var(--bg-3) 0 14px,var(--bg-2) 14px 28px)}
+  .prop .thumb svg{width:64px;height:64px;color:var(--gold);opacity:.7}
+  .prop .thumb .tag{position:absolute;top:14px;left:14px;background:var(--gold);color:#1b1410;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:.35rem .75rem;border-radius:99px}
+  .prop .thumb .ph-tag{position:absolute;bottom:4px;right:14px;background:rgba(22,17,14,.8)}
+  .prop .body{padding:24px;display:flex;flex-direction:column;flex:1}
+  .prop .loc{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .prop h3{margin:.3rem 0 .8rem}
+  .specs{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+  .specs span{display:flex;gap:6px;align-items:center}
+  .specs svg{width:16px;height:16px;color:var(--gold)}
+  .prop .btn{margin-top:18px;width:100%}
+
+  /* Diferenciais */
+  .diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+  .diff-list{display:grid;gap:16px}
+  .diff{display:flex;gap:18px;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
+  .diff .icon-circle{width:46px;height:46px;margin:0;flex:none}
+  .diff .icon-circle svg{width:22px;height:22px}
+  .diff h3{font-size:1.25rem}
+  .diff p{color:var(--muted);font-size:.9rem}
+
+  /* Depoimentos */
+  .testimonials{background:var(--bg-2)}
+  .testi{position:relative}
+  .testi .mark{font-family:var(--serif);font-size:5rem;line-height:.6;color:var(--gold);opacity:.5;height:36px}
+  .testi p{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--cream);line-height:1.5}
+  .testi .who{display:flex;gap:12px;align-items:center;margin-top:22px}
+  .testi .av{width:44px;height:44px;border-radius:50%;background:var(--bg-3);border:1px dashed var(--gold);display:grid;place-items:center;font-family:var(--serif);color:var(--gold)}
+  .testi .who b{display:block;font-weight:500;font-size:.92rem}
+  .testi .who span{font-size:.78rem;color:var(--muted)}
+  .stars{color:var(--gold);letter-spacing:3px;font-size:.9rem;margin-top:14px}
+
+  /* FAQ */
+  .faq{max-width:820px;margin:3rem auto 0}
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:var(--serif);font-size:1.3rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--gold);font-family:var(--sans);font-weight:300;font-size:1.5rem;line-height:1;transition:transform .3s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);margin-top:.8rem;max-width:70ch}
+
+  /* Contato */
+  .contact{background:radial-gradient(800px 500px at 100% 0%,rgba(216,180,140,.12),transparent 60%),var(--bg)}
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,70px);align-items:start}
+  .info{list-style:none;display:grid;gap:18px;margin-top:2rem}
+  .info li{display:flex;gap:16px;align-items:center}
+  .info .icon-circle{width:48px;height:48px;margin:0;flex:none}
+  .info .icon-circle svg{width:22px;height:22px}
+  .info small{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  form.card{padding:clamp(24px,4vw,40px)}
+  form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);margin-bottom:6px}
+  .field{margin-bottom:18px}
+  input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--cream);font:inherit;font-size:.95rem;transition:border-color .2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  textarea{resize:vertical;min-height:110px}
+  select option{background:var(--bg)}
+  form .btn{width:100%;margin-top:6px}
+  .form-note{font-size:.78rem;color:var(--muted);margin-top:12px;text-align:center}
+
+  /* Rodapé */
+  footer{border-top:1px solid var(--line);padding:40px 0 30px;font-size:.82rem;color:var(--muted)}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+  .socials{display:flex;gap:12px}
+  .socials a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);transition:.2s}
+  .socials a:hover{background:var(--gold);color:#1b1410}
+  .socials svg{width:18px;height:18px}
+  .credit{width:100%;text-align:center;margin-top:26px;font-size:.74rem;letter-spacing:.06em}
+  .credit a{color:var(--gold)}
+
+  /* WhatsApp flutuante */
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);transition:transform .25s}
+  .wa-float:hover{transform:scale(1.07)}
+  .wa-float svg{width:32px;height:32px}
+  .wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:pulse 2.2s infinite}
+  .wa-float .tip{position:absolute;right:74px;white-space:nowrap;background:var(--cream);color:#1b1410;font-size:.78rem;font-weight:500;padding:.5rem .9rem;border-radius:10px;opacity:0;transform:translateX(8px);transition:.3s;pointer-events:none}
+  .wa-float:hover .tip{opacity:1;transform:none}
+  @keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+
+  /* Animação de entrada */
+  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .js .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+  /* Responsivo */
+  @media (max-width:1000px){
+    .grid-3{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr;row-gap:40px}.steps::before{display:none}
+  }
+  @media (max-width:860px){
+    .menu{position:fixed;inset:0 0 auto;top:0;flex-direction:column;gap:0;background:var(--bg);padding:112px 28px 30px;transform:translateY(-100%);transition:transform .35s;border-bottom:1px solid var(--line)}
+    .menu.open{transform:none;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+    .menu li a{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+    .burger{display:block;position:relative;z-index:2}
+    .burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+    .burger.open span:nth-child(2){opacity:0}
+    .burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+    .nav .btn{display:none}
+    .brand{position:relative;z-index:2}
+    .hero{min-height:auto;padding-top:100px}
+    .hero h1{font-size:clamp(2.1rem,9vw,2.8rem)}
+    .hero .sub{font-size:.72rem;letter-spacing:.22em}
+    .hero-grid,.about-grid,.diff-grid,.contact-grid{grid-template-columns:1fr}
+    .hero-copy{text-align:center}.hero-copy .rule{margin-inline:auto}.hero .lead{margin-inline:auto}
+    .hero-cta{justify-content:center}
+    .portrait{order:-1;width:min(62%,250px);margin-bottom:24px}
+    .portrait img{aspect-ratio:425/520}
+    .portrait::before{inset:-12px 12px 12px -12px}
+    .portrait .badge{left:50%;transform:translateX(-50%);bottom:-44px;white-space:nowrap;padding:10px 16px}
+    .hero-copy{margin-top:20px}
+    .perks{grid-template-columns:1fr;max-width:320px;margin-inline:auto;text-align:left}
+    .about-photo{max-width:440px;margin-inline:auto;width:100%}
+  }
+  @media (max-width:600px){
+    .grid-3,.steps{grid-template-columns:1fr}
+    .checks{grid-template-columns:1fr}
+    form .row{grid-template-columns:1fr}
+    .hero-cta .btn{width:100%}
+    .foot{flex-direction:column;text-align:center}
+    .wa-float{width:56px;height:56px;right:16px;bottom:16px}
+    .wa-float .tip{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Ícones reutilizáveis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.4.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.43-9.43a9.37 9.37 0 0 1 9.43 9.43c0 5.2-4.23 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.7C5.8.7.71 5.8.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.6l6.02-1.58a11.33 11.33 0 0 0 5.42 1.38h.01c6.25 0 11.34-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 2 11.5l1.3 1.5L5 11.6V21h5.5v-6h3v6H19v-9.4l1.7 1.4 1.3-1.5z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m11 17 2 2a1.4 1.4 0 0 0 2-2m-2-2 2.5 2.5a1.4 1.4 0 0 0 2-2L14 12m-1-1 4 4a1.4 1.4 0 0 0 2-2l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1.4 1.4 0 0 1-2-2l2.8-2.8a4 4 0 0 1 5-.6l.5.3a4 4 0 0 0 2.8.5L21 5m0 0 1 9-2 2M3 4l-1 10 6.5 6.5a1.4 1.4 0 0 0 2-2M3 5h7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 2.5 4 5.5v6c0 5 3.4 8.9 8 10 4.6-1.1 8-5 8-10v-6zM8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3 4h18v13H8l-5 4z"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7 9h10M7 13h6"/></symbol>
+    <symbol id="i-like" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M7 10v11H3V10zm0 0 4-8c1.7 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.3 7.8A2.3 2.3 0 0 1 17.4 21H7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m11.3 11.7 8.7-8.7m-3 3 2.5 2.5M14.5 8.5l2 2"/></symbol>
+    <symbol id="i-plan" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 3h16v18H4zM4 9h7v12M11 13h9M15 3v6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6 2h9l4 4v16H6zM14 2v5h5M9 12h7M9 16h7"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 20s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.3-8 11-8 11z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3 6v13M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01"/></symbol>
+    <symbol id="i-area" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 4h16v16H4zM4 9h5M15 20v-5M9 4v5h11"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M5 16V11l2-5h10l2 5v5zM5 16v3h3v-3m8 0v3h3v-3M3 11h18"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M3 5h18v14H3zm0 0 9 7 9-7"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header id="topo">
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="Iza Caldeira, início">
+      <span class="name">Iza Caldeira</span>
+      <small>Corretora de Imóveis</small>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#imoveis">Imóveis</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="btn btn-gold js-wa" href="#" data-msg="Olá, Iza! Vim pelo seu site e gostaria de conversar sobre imóveis."><svg><use href="#i-wa"/></svg>WhatsApp</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <h1>Sonhe, eu te ajudo a <span class="script">realizar!</span></h1>
+      <p class="sub">Seu novo capítulo começa aqui</p>
+      <div class="rule"></div>
+      <p class="lead">Apartamentos na planta e assessoria completa na compra do seu imóvel, com atendimento próximo, sem pressa e sem letras miúdas, do primeiro contato à assinatura do contrato.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold js-wa" href="#" data-msg="Olá, Iza! Vim pelo seu site e quero encontrar o imóvel ideal."><svg><use href="#i-wa"/></svg>Falar no WhatsApp</a>
+        <a class="btn btn-ghost" href="#imoveis">Ver imóveis</a>
+      </div>
+      <p class="creci">CRECI <span class="ph" data-ph="creci">[nº a informar]</span> · <span class="ph" data-ph="cidade">[cidade/região]</span></p>
+      <div class="perks">
+        <div class="perk"><svg><use href="#i-pin"/></svg>Atendimento personalizado</div>
+        <div class="perk"><svg><use href="#i-chat"/></svg>Tire suas dúvidas</div>
+        <div class="perk"><svg><use href="#i-like"/></svg>Faça seu plano real</div>
+      </div>
+    </div>
+    <div class="portrait reveal">
+      <img src="assets/iza-retrato.jpg" alt="Iza Caldeira, corretora de imóveis, sorrindo" width="425" height="600" fetchpriority="high">
+      <div class="badge">
+        <span class="ic"><svg><use href="#i-key"/></svg></span>
+        <div><b>Mais que imóveis,</b><span>realizamos histórias</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="about" id="sobre">
+  <div class="wrap about-grid">
+    <div class="about-photo reveal">
+      <img src="assets/iza-retrato.jpg" alt="" loading="lazy">
+      <div class="quote">Mais que imóveis, realizamos histórias!</div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Muito prazer, eu sou a Iza</span>
+      <h2>Comprar um imóvel é abrir um <span class="script" style="font-size:1.25em">novo capítulo</span></h2>
+      <div class="rule"></div>
+      <p>Sou corretora de imóveis e acredito que cada compra carrega uma história: o primeiro apartamento, a família que cresceu, o investimento para o futuro. Meu trabalho é entender a sua e encontrar o imóvel que combina com ela.</p>
+      <p><span class="ph-tag">Texto a confirmar com a Iza</span><br>Atuo em <span class="ph" data-ph="cidade">[cidade/região]</span> há <span class="ph">[X anos]</span>, com foco em <span class="ph">[ex.: lançamentos e apartamentos na planta]</span>.</p>
+      <ul class="checks">
+        <li><svg><use href="#i-check"/></svg>Atendimento individual e sem pressa</li>
+        <li><svg><use href="#i-check"/></svg>Explicação clara de cada etapa</li>
+        <li><svg><use href="#i-check"/></svg>Acompanhamento até a assinatura</li>
+        <li><svg><use href="#i-check"/></svg>Transparência em valores e condições</li>
+      </ul>
+      <a class="btn btn-gold js-wa" href="#" data-msg="Olá, Iza! Gostaria de conhecer melhor o seu trabalho."><svg><use href="#i-wa"/></svg>Conversar com a Iza</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Como eu posso te ajudar</span>
+      <h2>Serviços pensados para o seu próximo passo</h2>
+      <div class="rule"></div>
+      <p class="lead">Da primeira ideia à entrega das chaves, você tem alguém do seu lado em cada decisão.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card reveal">
+        <div class="icon-circle"><svg><use href="#i-home"/></svg></div>
+        <h3>Apartamento na planta</h3>
+        <p>Encontre o projeto ideal para você: localização, planta, prazo de entrega e condições de pagamento comparados lado a lado.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon-circle"><svg><use href="#i-hand"/></svg></div>
+        <h3>Assessoria completa</h3>
+        <p>Do primeiro contato à assinatura do contrato: visitas, negociação, documentação e cada detalhe acompanhado de perto.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon-circle"><svg><use href="#i-shield"/></svg></div>
+        <h3>Segurança e transparência</h3>
+        <p>Seu investimento em boas mãos. Informação clara sobre valores, prazos e condições antes de qualquer decisão.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon-circle"><svg><use href="#i-plan"/></svg></div>
+        <h3>Faça seu plano real</h3>
+        <p>Organizamos juntos entrada, parcelas e financiamento para que o imóvel caiba no seu orçamento hoje e amanhã.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon-circle"><svg><use href="#i-chat"/></svg></div>
+        <h3>Tire suas dúvidas</h3>
+        <p>Primeira compra? Sem problema. Explico cada etapa com calma, sem termos complicados, quantas vezes for preciso.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon-circle"><svg><use href="#i-pin"/></svg></div>
+        <h3>Atendimento personalizado</h3>
+        <p>Nada de lista genérica: selecionamos opções a partir do seu perfil, da sua rotina e do que é importante para a sua família.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PASSOS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Passo a passo</span>
+      <h2>Do sonho às chaves na mão</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">1</div><h3>Conversa</h3><p>Você me conta o que procura, onde e quanto quer investir.</p></div>
+      <div class="step reveal"><div class="num">2</div><h3>Plano</h3><p>Montamos juntos um plano real de compra e pagamento.</p></div>
+      <div class="step reveal"><div class="num">3</div><h3>Escolha</h3><p>Seleciono as melhores opções e te acompanho nas visitas.</p></div>
+      <div class="step reveal"><div class="num">4</div><h3>Assinatura</h3><p>Negociação, documentos e contrato, com você seguro em cada etapa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- IMÓVEIS -->
+<section class="listings" id="imoveis">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Oportunidades</span>
+      <h2>Imóveis em destaque</h2>
+      <div class="rule"></div>
+      <p class="lead">Uma seleção de empreendimentos que eu acompanho de perto. Não encontrou o que procura? Me chama que eu busco para você.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card prop reveal">
+        <div class="thumb"><span class="tag">Na planta</span><svg><use href="#i-home"/></svg><span class="ph-tag">Foto a enviar</span></div>
+        <div class="body">
+          <span class="loc"><span class="ph">[Bairro · Cidade]</span></span>
+          <h3>[Nome do empreendimento]</h3>
+          <div class="specs">
+            <span><svg><use href="#i-bed"/></svg>[2–3] quartos</span>
+            <span><svg><use href="#i-area"/></svg>[00] m²</span>
+            <span><svg><use href="#i-car"/></svg>[1] vaga</span>
+          </div>
+          <a class="btn btn-ghost js-wa" href="#" data-msg="Olá, Iza! Tenho interesse no imóvel em destaque nº 1 do seu site.">Quero saber mais</a>
+        </div>
+      </article>
+      <article class="card prop reveal">
+        <div class="thumb"><span class="tag">Lançamento</span><svg><use href="#i-home"/></svg><span class="ph-tag">Foto a enviar</span></div>
+        <div class="body">
+          <span class="loc"><span class="ph">[Bairro · Cidade]</span></span>
+          <h3>[Nome do empreendimento]</h3>
+          <div class="specs">
+            <span><svg><use href="#i-bed"/></svg>[2–3] quartos</span>
+            <span><svg><use href="#i-area"/></svg>[00] m²</span>
+            <span><svg><use href="#i-car"/></svg>[1] vaga</span>
+          </div>
+          <a class="btn btn-ghost js-wa" href="#" data-msg="Olá, Iza! Tenho interesse no imóvel em destaque nº 2 do seu site.">Quero saber mais</a>
+        </div>
+      </article>
+      <article class="card prop reveal">
+        <div class="thumb"><span class="tag">Pronto para morar</span><svg><use href="#i-home"/></svg><span class="ph-tag">Foto a enviar</span></div>
+        <div class="body">
+          <span class="loc"><span class="ph">[Bairro · Cidade]</span></span>
+          <h3>[Nome do empreendimento]</h3>
+          <div class="specs">
+            <span><svg><use href="#i-bed"/></svg>[2–3] quartos</span>
+            <span><svg><use href="#i-area"/></svg>[00] m²</span>
+            <span><svg><use href="#i-car"/></svg>[1] vaga</span>
+          </div>
+          <a class="btn btn-ghost js-wa" href="#" data-msg="Olá, Iza! Tenho interesse no imóvel em destaque nº 3 do seu site.">Quero saber mais</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <div class="wrap diff-grid">
+    <div class="reveal">
+      <span class="eyebrow">Por que comigo</span>
+      <h2>Mais do que vender, <span class="script" style="font-size:1.25em">cuidar</span> da sua decisão</h2>
+      <div class="rule"></div>
+      <p class="lead">Um imóvel é uma das maiores decisões da vida. Por isso o atendimento é feito por mim, do começo ao fim, com a atenção que esse momento merece.</p>
+      <div style="margin-top:2rem"><a class="btn btn-gold js-wa" href="#" data-msg="Olá, Iza! Quero começar meu plano para comprar um imóvel."><svg><use href="#i-wa"/></svg>Começar meu plano</a></div>
+    </div>
+    <div class="diff-list">
+      <div class="diff reveal"><div class="icon-circle"><svg><use href="#i-heart"/></svg></div><div><h3>Atendimento humano</h3><p>Você fala direto comigo, não com um robô nem com uma central.</p></div></div>
+      <div class="diff reveal"><div class="icon-circle"><svg><use href="#i-doc"/></svg></div><div><h3>Tudo explicado</h3><p>Contrato, financiamento e documentação traduzidos em linguagem simples.</p></div></div>
+      <div class="diff reveal"><div class="icon-circle"><svg><use href="#i-shield"/></svg></div><div><h3>Sem surpresas</h3><p>Valores, taxas e prazos apresentados com transparência desde o início.</p></div></div>
+      <div class="diff reveal"><div class="icon-circle"><svg><use href="#i-clock"/></svg></div><div><h3>Presente depois da venda</h3><p>Continuo por perto durante a obra e até a entrega das chaves.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="testimonials" id="depoimentos">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Quem já realizou</span>
+      <h2>Histórias que ajudei a escrever</h2>
+      <div class="rule"></div>
+      <p class="lead"><span class="ph-tag">Depoimentos de exemplo: substituir pelos reais, com autorização dos clientes</span></p>
+    </div>
+    <div class="grid-3">
+      <article class="card testi reveal">
+        <div class="mark">“</div>
+        <p>[Depoimento real do cliente 1, contando como foi a experiência de compra com a Iza.]</p>
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <div class="who"><span class="av">?</span><div><b>[Nome do cliente]</b><span>[Imóvel / cidade]</span></div></div>
+      </article>
+      <article class="card testi reveal">
+        <div class="mark">“</div>
+        <p>[Depoimento real do cliente 2. Pode ser copiado de uma conversa ou avaliação, com autorização.]</p>
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <div class="who"><span class="av">?</span><div><b>[Nome do cliente]</b><span>[Imóvel / cidade]</span></div></div>
+      </article>
+      <article class="card testi reveal">
+        <div class="mark">“</div>
+        <p>[Depoimento real do cliente 3. Fotos na entrega das chaves deixam esta seção ainda mais forte.]</p>
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <div class="who"><span class="av">?</span><div><b>[Nome do cliente]</b><span>[Imóvel / cidade]</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="duvidas">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Tire suas dúvidas</span>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Quanto custa o seu atendimento?</summary><p><span class="ph-tag">Resposta a confirmar com a Iza</span><br>Para quem está comprando, a conversa e a busca pelo imóvel não têm custo. Os detalhes de cada negociação são explicados com transparência antes de qualquer compromisso.</p></details>
+      <details><summary>Vale a pena comprar um apartamento na planta?</summary><p>Depende do seu momento e do seu planejamento. Na planta costuma haver mais flexibilidade nas condições de pagamento durante a obra; em compensação, é preciso esperar a entrega. Avaliamos juntos o que faz mais sentido para você.</p></details>
+      <details><summary>Nunca comprei um imóvel. Por onde começo?</summary><p>Comece por uma conversa. Entendo o que você procura e quanto pode investir, e montamos um plano real, passo a passo, antes de sair visitando imóveis.</p></details>
+      <details><summary>Você acompanha a parte de documentação e financiamento?</summary><p>Sim. A assessoria vai do primeiro contato à assinatura do contrato, e eu te oriento em cada documento e etapa do processo.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contact" id="contato">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="eyebrow">Entre em contato</span>
+      <h2>Vamos encontrar o imóvel <span class="script" style="font-size:1.25em">ideal</span> para você?</h2>
+      <div class="rule"></div>
+      <p class="lead">Me conte um pouco do que você procura. Eu respondo pessoalmente, pelo WhatsApp.</p>
+      <ul class="info">
+        <li><span class="icon-circle"><svg><use href="#i-wa"/></svg></span><div><small>WhatsApp</small><span class="ph" data-ph="telefone">[(00) 00000-0000]</span></div></li>
+        <li><span class="icon-circle"><svg><use href="#i-insta"/></svg></span><div><small>Instagram</small><span class="ph" data-ph="instagram">[@perfil]</span></div></li>
+        <li><span class="icon-circle"><svg><use href="#i-mail"/></svg></span><div><small>E-mail</small><span class="ph" data-ph="email">[email@exemplo.com]</span></div></li>
+        <li><span class="icon-circle"><svg><use href="#i-pin"/></svg></span><div><small>Região de atuação</small><span class="ph" data-ph="cidade">[cidade/região]</span></div></li>
+      </ul>
+    </div>
+    <form class="card reveal" id="form" novalidate>
+      <div class="row">
+        <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" required autocomplete="name" placeholder="Como posso te chamar?"></div>
+        <div class="field"><label for="f-tel">Telefone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="f-int">Interesse</label>
+          <select id="f-int" name="interesse">
+            <option>Apartamento na planta</option>
+            <option>Imóvel pronto para morar</option>
+            <option>Investimento</option>
+            <option>Ainda não sei, quero orientação</option>
+          </select></div>
+        <div class="field"><label for="f-fx">Faixa de investimento</label>
+          <select id="f-fx" name="faixa">
+            <option>Prefiro conversar</option>
+            <option>Até R$ 300 mil</option>
+            <option>R$ 300 a 500 mil</option>
+            <option>R$ 500 mil a 1 milhão</option>
+            <option>Acima de R$ 1 milhão</option>
+          </select></div>
+      </div>
+      <div class="field"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="msg" placeholder="Bairro, número de quartos, prazo..."></textarea></div>
+      <button class="btn btn-gold" type="submit"><svg><use href="#i-wa"/></svg>Enviar pelo WhatsApp</button>
+      <p class="form-note">Ao enviar, o WhatsApp abre com a sua mensagem pronta.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#inicio" class="brand"><span class="name">Iza Caldeira</span><small>Corretora de Imóveis · CRECI <span class="ph" data-ph="creci">[nº]</span></small></a>
+    <div class="socials">
+      <a href="#" class="js-insta" aria-label="Instagram"><svg><use href="#i-insta"/></svg></a>
+      <a href="#" class="js-wa" data-msg="Olá, Iza! Vim pelo seu site." aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+    </div>
+    <p class="credit">© <span id="ano"></span> Iza Caldeira. Todos os direitos reservados. · Site feito por <a href="https://mesquitasaas.online" target="_blank" rel="noopener">Mesquita SaaS</a></p>
+  </div>
+</footer>
+
+<a class="wa-float js-wa" href="#" data-msg="Olá, Iza! Vim pelo seu site e gostaria de conversar sobre imóveis." aria-label="Falar com a Iza no WhatsApp">
+  <span class="tip">Fale comigo no WhatsApp</span>
+  <svg><use href="#i-wa"/></svg>
+</a>
+
+<script>
+/* ===== DADOS DA IZA: preencha aqui e os marcadores somem sozinhos ===== */
+const CONFIG = {
+  whatsapp: "",   // só números, com DDI e DDD. Ex.: "5531999999999"
+  telefone: "",   // como aparece na tela. Ex.: "(31) 99999-9999"
+  creci: "",      // Ex.: "12345-F"
+  cidade: "",     // Ex.: "Belo Horizonte e região"
+  instagram: "",  // sem o @. Ex.: "izacaldeira.imoveis"
+  email: ""
+};
+
+// Troca os marcadores pelos dados preenchidos
+document.querySelectorAll("[data-ph]").forEach(el => {
+  const k = el.dataset.ph;
+  let v = CONFIG[k];
+  if (k === "instagram" && v) v = "@" + v;
+  if (v) { el.textContent = v; el.classList.remove("ph"); }
+});
+
+function waLink(msg){
+  const base = CONFIG.whatsapp ? "https://wa.me/" + CONFIG.whatsapp : "https://wa.me/";
+  return base + "?text=" + encodeURIComponent(msg);
+}
+document.querySelectorAll(".js-wa").forEach(a => {
+  a.href = waLink(a.dataset.msg || "Olá, Iza!");
+  a.target = "_blank"; a.rel = "noopener";
+});
+document.querySelectorAll(".js-insta").forEach(a => {
+  if (CONFIG.instagram) { a.href = "https://instagram.com/" + CONFIG.instagram; a.target = "_blank"; a.rel = "noopener"; }
+});
+
+// Formulário -> mensagem pronta no WhatsApp
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, nome = f.nome.value.trim();
+  if (!nome) { f.nome.focus(); f.nome.style.borderColor = "#e07a5f"; return; }
+  const linhas = [
+    `Olá, Iza! Meu nome é ${nome}.`,
+    `Interesse: ${f.interesse.value}`,
+    `Faixa de investimento: ${f.faixa.value}`,
+    f.tel.value.trim() && `Telefone: ${f.tel.value.trim()}`,
+    f.msg.value.trim() && `Mensagem: ${f.msg.value.trim()}`
+  ].filter(Boolean);
+  window.open(waLink(linhas.join("\n")), "_blank", "noopener");
+});
+
+// Menu mobile
+const burger = document.getElementById("burger"), menu = document.getElementById("menu");
+burger.addEventListener("click", () => {
+  const open = menu.classList.toggle("open");
+  burger.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", open);
+});
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+  menu.classList.remove("open"); burger.classList.remove("open"); burger.setAttribute("aria-expanded", false);
+}));
+
+// Cabeçalho ao rolar
+const header = document.getElementById("topo");
+const onScroll = () => header.classList.toggle("scrolled", scrollY > 30);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+// Animação de entrada
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+}), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+document.getElementById("ano").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
