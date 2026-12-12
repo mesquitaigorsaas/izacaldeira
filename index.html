@@ -81,7 +81,9 @@
   .creci{margin-top:1.6rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   .portrait{position:relative;justify-self:center;width:min(100%,430px)}
   .portrait::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--gold);border-radius:220px 220px var(--radius) var(--radius);opacity:.6}
-  .portrait img{position:relative;border-radius:200px 200px var(--radius) var(--radius);aspect-ratio:425/600;object-fit:cover;object-position:top;width:100%;height:auto;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+  .portrait img{position:relative;border-radius:200px 200px var(--radius) var(--radius);aspect-ratio:425/600;object-fit:cover;object-position:38% center;width:100%;height:auto;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+  .portrait .dream{position:absolute;top:34px;right:-22px;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold-2),var(--gold) 55%,var(--gold-dk));color:#1b1410;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:.6rem 1rem;border-radius:99px;box-shadow:0 14px 30px -12px rgba(0,0,0,.8)}
+  .portrait .dream svg{width:15px;height:15px}
   .portrait .badge{position:absolute;left:-28px;bottom:36px;background:rgba(31,24,20,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -20px #000}
   .badge .ic{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#1b1410;display:grid;place-items:center;flex:none}
   .badge .ic svg{width:20px;height:20px}
@@ -249,6 +251,7 @@
     .portrait{order:-1;width:min(62%,250px);margin-bottom:24px}
     .portrait img{aspect-ratio:425/520}
     .portrait::before{inset:-12px 12px 12px -12px}
+    .portrait .dream{top:18px;right:-34px;font-size:.58rem;padding:.5rem .8rem}
     .portrait .badge{left:50%;transform:translateX(-50%);bottom:-44px;white-space:nowrap;padding:10px 16px}
     .hero-copy{margin-top:20px}
     .perks{grid-template-columns:1fr;max-width:320px;margin-inline:auto;text-align:left}
@@ -330,7 +333,8 @@
       </div>
     </div>
     <div class="portrait reveal">
-      <img src="assets/iza-retrato.jpg" alt="Iza Caldeira, corretora de imóveis, sorrindo" width="425" height="600" fetchpriority="high">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=75&auto=format&fit=crop" alt="Casa moderna iluminada ao entardecer, a casa dos sonhos" width="425" height="600" fetchpriority="high">
+      <span class="dream"><svg><use href="#i-home"/></svg>Do sonho às chaves</span>
       <div class="badge">
         <span class="ic"><svg><use href="#i-key"/></svg></span>
         <div><b>Mais que imóveis,</b><span>realizamos histórias</span></div>
@@ -347,7 +351,7 @@
       <div class="quote">Mais que imóveis, realizamos histórias!</div>
     </div>
     <div class="reveal">
-      <span class="eyebrow">Muito prazer, eu sou a Iza</span>
+      <span class="eyebrow">Muito prazer, eu sou a Iza Caldeira</span>
       <h2>Comprar um imóvel é abrir um <span class="script" style="font-size:1.25em">novo capítulo</span></h2>
       <div class="rule"></div>
       <p>Sou corretora de imóveis e acredito que cada compra carrega uma história: o primeiro apartamento, a família que cresceu, o investimento para o futuro. Meu trabalho é entender a sua e encontrar o imóvel que combina com ela.</p>
