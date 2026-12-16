@@ -121,7 +121,7 @@
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:3rem;counter-reset:s;position:relative}
   .steps::before{content:"";position:absolute;top:28px;left:12%;right:12%;height:1px;background:var(--line)}
   .step{text-align:center;position:relative}
-  .step .num{width:56px;height:56px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--gold);font-family:var(--serif);font-size:1.4rem;color:var(--gold);position:relative}
+  .step .num{width:56px;height:56px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--gold);font-family:var(--sans);font-variant-numeric:lining-nums;font-size:1.15rem;font-weight:500;color:var(--gold);position:relative}
   .step h3{font-size:1.3rem;margin-bottom:.3rem}
   .step p{color:var(--muted);font-size:.88rem}
 
@@ -144,7 +144,7 @@
   .prop:hover .thumb img{transform:scale(1.05)}
   .prop .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,14,.25),transparent 35%,transparent 60%,rgba(22,17,14,.75))}
   .prop .thumb .tag{z-index:1}
-  .prop .thumb .price{position:absolute;z-index:1;left:16px;bottom:12px;font-family:var(--serif);font-size:1.55rem;font-weight:600;color:var(--cream);line-height:1}
+  .prop .thumb .price{position:absolute;z-index:1;left:16px;bottom:12px;font-family:var(--sans);font-variant-numeric:lining-nums tabular-nums;font-size:1.3rem;font-weight:600;color:var(--cream);line-height:1}
   .prop .thumb .price small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);font-weight:500;margin-bottom:4px}
   .prop .desc{color:var(--muted);font-size:.88rem;margin-bottom:16px}
   .demo-note{font-size:.72rem;letter-spacing:.06em;color:var(--muted);opacity:.75;margin-top:.6rem}
