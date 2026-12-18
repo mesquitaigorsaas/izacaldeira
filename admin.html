@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Iza Caldeira</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16110e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316110e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23d8b48c' text-anchor='middle'%3EIC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#16110e; --bg-2:#1f1814; --bg-3:#2a211b;
+    --gold:#d8b48c; --gold-2:#e9d1b3;
+    --cream:#f4ece3; --muted:#bfb1a3; --line:rgba(216,180,140,.24);
+    --red:#f0a08c; --green:#9fd3a8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{font:400 1rem/1.55 "Montserrat",system-ui,sans-serif;background:var(--bg);color:var(--cream);min-height:100vh;color-scheme:dark}
+  .wrap{width:min(100% - 32px,960px);margin-inline:auto}
+  h1{font-size:1.4rem;font-weight:600}
+  h2{font-size:1.05rem;font-weight:600}
+  p.sub{color:var(--muted);font-size:.9rem}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.6rem 1.2rem;border-radius:10px;border:1px solid var(--line);background:none;font-weight:500;font-size:.94rem;text-decoration:none;color:var(--cream)}
+  .btn:hover{border-color:var(--gold)}
+  .btn.main{background:var(--gold);border-color:var(--gold);color:#1b1410;font-weight:600}
+  .btn.main:hover{background:var(--gold-2)}
+  .btn.small{min-height:42px;padding:.4rem .9rem;font-size:.88rem}
+  .btn.danger{color:var(--red)}
+  .btn.danger:hover{border-color:var(--red)}
+  .btn:disabled{opacity:.55;cursor:default}
+
+  header{border-bottom:1px solid var(--line);background:var(--bg-2)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
+  .brand{font-family:"Great Vibes",cursive;font-size:1.8rem;line-height:1.2;color:var(--gold)}
+  header nav{display:flex;gap:8px;flex-wrap:wrap}
+
+  main{padding:28px 0 90px}
+  .login{width:min(100% - 32px,400px);margin:9vh auto 0}
+  .login h1{margin:.6rem 0 .2rem}
+  .login form{margin-top:1.4rem}
+
+  label,.label{display:block;font-size:.9rem;font-weight:500;margin-bottom:.35rem}
+  .hint{color:var(--muted);font-size:.83rem;font-weight:400}
+  input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;min-height:48px;padding:.65rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--bg-3)}
+  select option{background:var(--bg-3)}
+  textarea{min-height:110px;resize:vertical}
+  .field{margin-bottom:1.1rem;min-width:0}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end}
+  .row.four{grid-template-columns:repeat(4,1fr)}
+  .check{display:flex;gap:.7rem;align-items:flex-start;padding:.6rem 0;margin:0;cursor:pointer}
+  .check input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
+  .check .hint{display:block}
+
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+  .list{display:grid;gap:12px;list-style:none}
+  .item{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
+  .item .pic{width:132px;height:100px;border-radius:8px;object-fit:cover;background:var(--bg-3);display:grid;place-items:center;color:var(--muted);font-size:.8rem}
+  .item .info{min-width:0;overflow-wrap:anywhere}
+  .item .meta{color:var(--muted);font-size:.88rem}
+  .item .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .status{font-size:.84rem;font-weight:500;color:var(--muted)}
+  .status.on{color:var(--green)}
+  .empty{padding:44px 20px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+  .empty .btn{margin-top:1rem}
+
+  .form{max-width:680px}
+  .form fieldset{border:0;border-top:1px solid var(--line);padding:22px 0 8px}
+  .form legend{float:left;width:100%;font-weight:600;margin-bottom:1rem}
+  .form legend+*{clear:both}
+  .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:12px;list-style:none;margin:12px 0}
+  .photos li{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg-2)}
+  .photos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+  .photos .ph-acts{display:flex}
+  .photos button{flex:1;min-height:42px;background:none;border:0;font-size:.78rem;white-space:nowrap}
+  .photos button:hover{background:var(--bg-3)}
+  .photos .cover{flex:1;display:grid;place-items:center;font-size:.84rem;color:var(--gold-2);font-weight:500}
+  .file{position:relative;overflow:hidden}
+  .file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+  .file:focus-within{outline:2px solid var(--gold-2);outline-offset:2px}
+  .save{position:sticky;bottom:0;display:flex;gap:10px;padding:14px 0;background:var(--bg);border-top:1px solid var(--line)}
+  .save .main{flex:1}
+
+  .msg{margin:0 0 1rem;padding:.75rem .95rem;border-radius:10px;border:1px solid currentColor;font-size:.92rem}
+  .msg.err{color:var(--red)}
+  .msg.ok{color:var(--green)}
+
+  @media(max-width:560px){
+    .row.four{grid-template-columns:1fr 1fr}
+    .item{grid-template-columns:88px 1fr;gap:12px}
+    .item .pic{width:88px;height:88px}
+    .item .acts{grid-column:1/-1;margin-top:0}
+    .item .acts .btn{flex:1 0 auto;padding-inline:.6rem;white-space:nowrap}
+    .item .info{display:contents}
+    .item .txt{min-width:0}
+  }
+</style>
+</head>
+<body>
+
+<section class="login" id="tela-login" hidden>
+  <div class="brand">Iza Caldeira</div>
+  <h1>Cadastro de imóveis</h1>
+  <p class="sub">Entre com seu e-mail e senha.</p>
+  <form id="form-login">
+    <div class="msg err" id="login-erro" role="alert" hidden></div>
+    <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required></div>
+    <button class="btn main" style="width:100%">Entrar</button>
+  </form>
+</section>
+
+<section class="login" id="tela-aviso" hidden>
+  <div class="brand">Iza Caldeira</div>
+  <h1 id="aviso-titulo"></h1>
+  <p class="sub" id="aviso-texto"></p>
+  <button class="btn" id="aviso-sair" style="margin-top:1.2rem">Sair</button>
+</section>
+
+<div id="painel" hidden>
+  <header><div class="wrap">
+    <div class="brand">Iza Caldeira</div>
+    <nav>
+      <a class="btn small" href="./" target="_blank" rel="noopener">Ver o site</a>
+      <button class="btn small" id="abrir-senha">Trocar senha</button>
+      <button class="btn small" id="sair">Sair</button>
+    </nav>
+  </div></header>
+
+  <main class="wrap">
+    <div class="msg" id="aviso" role="status" hidden></div>
+
+    <section id="tela-lista">
+      <div class="bar">
+        <div><h1>Imóveis</h1><p class="sub" id="resumo"></p></div>
+        <button class="btn main" id="novo">Cadastrar imóvel</button>
+      </div>
+      <ul class="list" id="lista"></ul>
+      <div class="empty" id="vazio" hidden>
+        <h2>Nenhum imóvel cadastrado</h2>
+        <p class="sub">Cadastre o primeiro e ele aparece no site assim que você publicar.</p>
+      </div>
+    </section>
+
+    <section id="tela-form" class="form" hidden>
+      <div class="bar"><h1 id="form-titulo"></h1></div>
+      <form id="form" novalidate>
+        <div class="msg err" id="form-erro" role="alert" hidden></div>
+
+        <div class="field"><label for="nome">Nome do imóvel</label><input id="nome" maxlength="120" placeholder="Ex.: Residencial Horizonte"></div>
+        <div class="field"><label for="local">Bairro e cidade</label><input id="local" maxlength="120" placeholder="Ex.: Buritis, Belo Horizonte"></div>
+        <div class="row">
+          <div class="field"><label for="tipo">Tipo</label>
+            <select id="tipo">
+              <option value="planta">Na planta</option>
+              <option value="lancamento">Lançamento</option>
+              <option value="pronto">Pronto para morar</option>
+              <option value="casa">Casa</option>
+            </select></div>
+          <div class="field"><label for="selo">Etiqueta na foto <span class="hint">(opcional)</span></label><input id="selo" maxlength="40" placeholder="Ex.: Cobertura"></div>
+        </div>
+        <div class="field"><label for="descricao">Descrição</label><textarea id="descricao" maxlength="600" placeholder="Duas ou três frases sobre o que o imóvel tem de melhor."></textarea></div>
+
+        <fieldset>
+          <legend>Fotos</legend>
+          <p class="hint">Até 10 fotos. A primeira é a capa.</p>
+          <ul class="photos" id="fotos"></ul>
+          <label class="btn file" style="margin-bottom:1rem">Adicionar fotos<input type="file" id="arquivos" accept="image/jpeg,image/png,image/webp" multiple></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Características</legend>
+          <div class="row four">
+            <div class="field"><label for="quartos">Quartos</label><input id="quartos" type="number" min="0" max="50" inputmode="numeric"></div>
+            <div class="field"><label for="suites">Suítes</label><input id="suites" type="number" min="0" max="50" inputmode="numeric"></div>
+            <div class="field"><label for="vagas">Vagas</label><input id="vagas" type="number" min="0" max="50" inputmode="numeric"></div>
+            <div class="field"><label for="area">Área (m²)</label><input id="area" inputmode="decimal" placeholder="Ex.: 58"></div>
+          </div>
+          <p class="hint" style="margin-bottom:1rem">As suítes contam como quartos: 3 quartos, sendo 1 suíte, é 3 e 1. O que ficar em branco não aparece no site.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Preço</legend>
+          <div class="field"><label for="preco">Valor em reais <span class="hint">(em branco aparece "Sob consulta")</span></label><input id="preco" inputmode="numeric" placeholder="Ex.: 389.000"></div>
+          <label class="check"><input type="checkbox" id="a_partir_de"><span>Mostrar "A partir de" antes do valor</span></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>No site</legend>
+          <label class="check"><input type="checkbox" id="publicado"><span>Publicado<span class="hint">Desmarcado, o imóvel fica guardado só aqui.</span></span></label>
+          <label class="check"><input type="checkbox" id="destaque"><span>Mostrar entre os primeiros</span></label>
+        </fieldset>
+
+        <div class="save"><button type="button" class="btn" id="cancelar">Cancelar</button><button class="btn main" id="salvar">Salvar imóvel</button></div>
+      </form>
+    </section>
+
+    <section id="tela-senha" class="form" hidden>
+      <div class="bar"><h1>Trocar senha</h1></div>
+      <form id="form-senha">
+        <div class="msg err" id="senha-erro" role="alert" hidden></div>
+        <div class="field"><label for="senha-atual">Senha atual</label><input id="senha-atual" type="password" autocomplete="current-password" required></div>
+        <div class="field"><label for="senha-nova">Senha nova <span class="hint">(10 caracteres ou mais)</span></label><input id="senha-nova" type="password" minlength="10" autocomplete="new-password" required></div>
+        <div class="save"><button type="button" class="btn" id="senha-cancelar">Cancelar</button><button class="btn main">Salvar senha</button></div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script src="js/config-supabase.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const CFG = window.CONFIG_SUPABASE || {};
+const TIPOS = { planta:"Na planta", lancamento:"Lançamento", pronto:"Pronto para morar", casa:"Casa" };
+const BALDE = "imoveis", MAX_FOTOS = 10;
+let sb, imoveis = [], editando = null, fotos = [], mudou = false, emailLogado = "";
+
+/* ---------- utilidades ---------- */
+function tela(id){ ["tela-login","tela-aviso","painel"].forEach(t => $(t).hidden = t !== id); }
+function secao(id){
+  ["tela-lista","tela-form","tela-senha"].forEach(t => $(t).hidden = t !== id);
+  scrollTo(0, 0);
+}
+function mostra(id, texto, ok){
+  const el = $(id);
+  el.hidden = !texto; el.textContent = texto || "";
+  if (id === "aviso") el.className = "msg " + (ok ? "ok" : "err");
+  if (texto) el.scrollIntoView({ block:"center" });
+}
+function explica(e){
+  const m = (e && e.message) || "";
+  if (/invalid login credentials/i.test(m)) return "E-mail ou senha incorretos.";
+  if (/failed to fetch|networkerror|load failed/i.test(m)) return "Sem conexão com o banco. Confira a internet e tente de novo.";
+  if (/jwt|row-level security|permission denied/i.test(m)) return "Seu acesso expirou ou não está autorizado. Saia e entre de novo.";
+  return "Não deu certo. Tente de novo. Detalhe: " + (m || "erro desconhecido");
+}
+async function ocupado(botao, texto, fn){
+  const antes = botao.textContent;
+  botao.disabled = true; botao.textContent = texto;
+  try { return await fn(); } finally { botao.disabled = false; botao.textContent = antes; }
+}
+const ok = r => { if (r.error) throw r.error; return r.data; };
+const reais = v => Number(v).toLocaleString("pt-BR", { style:"currency", currency:"BRL", minimumFractionDigits: v % 1 ? 2 : 0 });
+const urlFoto = p => sb.storage.from(BALDE).getPublicUrl(p).data.publicUrl;
+function cria(tag, props, ...filhos){
+  const el = Object.assign(document.createElement(tag), props);
+  el.append(...filhos); return el;
+}
+
+/* ---------- entrada ---------- */
+async function inicia(){
+  if (!CFG.url || !CFG.chave) return avisoTela("Falta ligar o banco", "Preencha o endereço e a chave em js/config-supabase.js.", false);
+  if (!window.supabase) return avisoTela("Não foi possível abrir", "Confira a internet e recarregue a página.", false);
+  sb = window.supabase.createClient(CFG.url, CFG.chave);
+  const { data } = await sb.auth.getSession();
+  if (data.session) await entra(data.session); else tela("tela-login");
+  sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_OUT") { mudou = false; tela("tela-login"); } });
+}
+function avisoTela(titulo, texto, sair){
+  $("aviso-titulo").textContent = titulo; $("aviso-texto").textContent = texto;
+  $("aviso-sair").hidden = !sair; tela("tela-aviso");
+}
+async function entra(sessao){
+  emailLogado = sessao.user.email;
+  try {
+    if (!ok(await sb.rpc("sou_admin"))) return avisoTela("Login sem autorização", emailLogado + " entrou, mas não está na lista de quem pode cadastrar imóveis.", true);
+    tela("painel"); secao("tela-lista"); await carrega();
+  } catch (e) { avisoTela("Não foi possível abrir", explica(e), true); }
+}
+$("form-login").addEventListener("submit", e => {
+  e.preventDefault(); mostra("login-erro");
+  ocupado(e.submitter || e.target.querySelector("button"), "Entrando…", async () => {
+    try {
+      const d = ok(await sb.auth.signInWithPassword({ email:$("email").value.trim(), password:$("senha").value }));
+      $("senha").value = "";
+      await entra(d.session);
+    } catch (er) { mostra("login-erro", explica(er)); }
+  });
+});
+const podeSair = () => !mudou || confirm("Sair sem salvar o que você mudou?");
+async function sair(){ if (podeSair()) { mudou = false; await sb.auth.signOut({ scope:"local" }); tela("tela-login"); } }
+$("sair").onclick = sair; $("aviso-sair").onclick = sair;
+
+/* ---------- lista ---------- */
+async function carrega(){
+  imoveis = ok(await sb.from("imoveis").select("*").order("destaque", { ascending:false }).order("criado_em", { ascending:false }));
+  const pub = imoveis.filter(i => i.publicado).length;
+  $("resumo").textContent = imoveis.length ? `${imoveis.length} no total, ${pub} no site` : "";
+  $("vazio").hidden = imoveis.length > 0;
+  $("lista").replaceChildren(...imoveis.map(linha));
+}
+function linha(i){
+  const foto = i.fotos[0] ? cria("img", { className:"pic", src:urlFoto(i.fotos[0]), alt:"", loading:"lazy" }) : cria("div", { className:"pic", textContent:"Sem foto" });
+  const bt = (texto, classe, fn) => cria("button", { className:"btn small " + classe, textContent:texto, onclick:fn });
+  const acao = async (b, texto, fn, feito) => {
+    mostra("aviso");
+    try { await ocupado(b, texto, fn); await carrega(); mostra("aviso", feito, true); }
+    catch (e) { mostra("aviso", explica(e)); }
+  };
+  return cria("li", { className:"item" }, foto,
+    cria("div", { className:"info" },
+      cria("div", { className:"txt" },
+        cria("h2", { textContent:i.nome }),
+        cria("p", { className:"meta", textContent:[TIPOS[i.tipo], i.local].join(", ") }),
+        cria("p", { className:"meta", textContent:i.preco ? (i.a_partir_de ? "A partir de " : "") + reais(i.preco) : "Sob consulta" }),
+        cria("p", { className:"status" + (i.publicado ? " on" : ""), textContent:(i.publicado ? "No site" : "Guardado, fora do site") + (i.destaque ? ", entre os primeiros" : "") })),
+      cria("div", { className:"acts" },
+        bt("Editar", "", () => abreForm(i)),
+        bt(i.publicado ? "Tirar do site" : "Publicar", "", e => acao(e.target, "Salvando…",
+          async () => ok(await sb.from("imoveis").update({ publicado:!i.publicado }).eq("id", i.id).select().single()),
+          i.publicado ? `${i.nome} saiu do site.` : `${i.nome} está no site.`)),
+        bt("Excluir", "danger", e => {
+          if (!confirm(`Excluir "${i.nome}" e as fotos dele? Não dá para desfazer.\n\nPara só esconder, use "Tirar do site".`)) return;
+          acao(e.target, "Excluindo…", async () => {
+            ok(await sb.from("imoveis").delete().eq("id", i.id).select().single());
+            await apagaFotos(i.fotos);
+          }, `${i.nome} foi excluído.`);
+        }))));
+}
+/* O imóvel já foi salvo ou excluído: uma foto que sobrar no armazenamento não atrapalha o site. */
+async function apagaFotos(lista){
+  if (!lista.length) return;
+  const { error } = await sb.storage.from(BALDE).remove(lista);
+  if (error) console.warn("Fotos não apagadas:", lista, error);
+}
+
+/* ---------- formulário ---------- */
+const TEXTOS = ["nome","local","tipo","selo","descricao"], NUMEROS = ["quartos","suites","vagas"], MARCAS = ["a_partir_de","publicado","destaque"];
+function abreForm(i){
+  editando = i || null;
+  $("form-titulo").textContent = i ? "Editar imóvel" : "Cadastrar imóvel";
+  const v = i || { tipo:"planta", publicado:true };
+  [...TEXTOS, ...NUMEROS].forEach(c => $(c).value = v[c] ?? "");
+  MARCAS.forEach(c => $(c).checked = !!v[c]);
+  $("area").value = v.area ? String(v.area).replace(".", ",") : "";
+  $("preco").value = v.preco ? Number(v.preco).toLocaleString("pt-BR") : "";
+  soltaPrevias();
+  fotos = (v.fotos || []).map(p => ({ caminho:p, url:urlFoto(p) }));
+  desenhaFotos(); mostra("form-erro"); mostra("aviso"); mudou = false; secao("tela-form");
+}
+function soltaPrevias(){ fotos.forEach(f => f.blob && URL.revokeObjectURL(f.url)); }
+$("novo").onclick = () => abreForm();
+$("cancelar").onclick = () => { if (podeSair()) { mudou = false; secao("tela-lista"); } };
+$("form").addEventListener("input", () => mudou = true);
+addEventListener("beforeunload", e => { if (mudou) e.preventDefault(); });
+$("preco").addEventListener("input", e => {
+  const [int, cent] = e.target.value.split(",");
+  const n = int.replace(/\D/g, "").slice(0, 10);
+  e.target.value = (n ? Number(n).toLocaleString("pt-BR") : "") + (cent !== undefined && n ? "," + cent.replace(/\D/g, "").slice(0, 2) : "");
+});
+
+function desenhaFotos(){
+  $("fotos").replaceChildren(...fotos.map((f, n) => {
+    const tira = cria("button", { type:"button", textContent:"Remover", onclick(){ if (f.blob) URL.revokeObjectURL(f.url); fotos.splice(n, 1); mudou = true; desenhaFotos(); } });
+    const capa = n ? cria("button", { type:"button", textContent:"Usar de capa", onclick(){ fotos.unshift(...fotos.splice(n, 1)); mudou = true; desenhaFotos(); } })
+                   : cria("span", { className:"cover", textContent:"Capa" });
+    return cria("li", {}, cria("img", { src:f.url, alt:`Foto ${n + 1}` }), cria("div", { className:"ph-acts" }, capa, tira));
+  }));
+  $("arquivos").disabled = fotos.length >= MAX_FOTOS;
+}
+/* Reduz a foto antes de enviar: foto de celular tem vários MB e deixaria o site lento. */
+async function reduz(arq){
+  const img = await createImageBitmap(arq, { imageOrientation:"from-image" });
+  const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+  const c = cria("canvas", { width:Math.round(img.width * k), height:Math.round(img.height * k) });
+  const x = c.getContext("2d");
+  x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+  img.close();
+  return new Promise((sim, nao) => c.toBlob(b => b ? sim(b) : nao(new Error("foto")), "image/jpeg", .82));
+}
+$("arquivos").addEventListener("change", async e => {
+  const todos = [...e.target.files], cabem = todos.slice(0, MAX_FOTOS - fotos.length), falhou = [];
+  e.target.value = ""; mostra("form-erro"); $("salvar").disabled = true;
+  for (const a of cabem) {
+    try { const blob = await reduz(a); fotos.push({ blob, url:URL.createObjectURL(blob) }); mudou = true; }
+    catch { falhou.push(a.name); }
+  }
+  $("salvar").disabled = false; desenhaFotos();
+  const avisos = [];
+  if (falhou.length) avisos.push("Não consegui abrir: " + falhou.join(", ") + ". Use fotos JPG ou PNG.");
+  if (todos.length > cabem.length) avisos.push(`O limite é de ${MAX_FOTOS} fotos. ${todos.length - cabem.length} ficaram de fora.`);
+  if (avisos.length) mostra("form-erro", avisos.join(" "));
+});
+
+function leForm(){
+  const d = {};
+  TEXTOS.forEach(c => d[c] = $(c).value.trim());
+  d.selo = d.selo || null;
+  if (!d.nome) return erroEm("nome", "Escreva o nome do imóvel.");
+  if (!d.local) return erroEm("local", "Escreva o bairro e a cidade.");
+  for (const c of NUMEROS) {
+    if ($(c).validity.badInput) return erroEm(c, "Use só números em quartos, suítes e vagas.");
+    d[c] = $(c).value === "" ? null : Number($(c).value);
+    if (d[c] !== null && (!Number.isInteger(d[c]) || d[c] < 0 || d[c] > 50)) return erroEm(c, "Quartos, suítes e vagas vão de 0 a 50, sem vírgula.");
+  }
+  if (d.suites && d.suites > (d.quartos || 0)) return erroEm("suites", "As suítes contam como quartos, então não podem passar do número de quartos.");
+  const num = t => Number(t.replace(/\./g, "").replace(",", "."));
+  // Na área, um ponto seguido de 1 ou 2 algarismos é decimal (58.5); com 3, é milhar (1.200).
+  const area = $("area").value.trim().replace(/\.(\d{1,2})$/, ",$1");
+  d.area = area ? num(area) : null;
+  if (area && !(d.area > 0 && d.area < 1e7)) return erroEm("area", "Escreva a área só com números. Ex.: 58 ou 58,5.");
+  d.preco = $("preco").value ? num($("preco").value) : null;
+  if ($("preco").value && !(d.preco > 0)) return erroEm("preco", "Escreva um valor maior que zero ou deixe em branco.");
+  MARCAS.forEach(c => d[c] = $(c).checked);
+  if (d.publicado && !fotos.length) return erroEm("arquivos", "Para publicar, adicione ao menos uma foto. Ou desmarque \"Publicado\" para guardar e terminar depois.");
+  return d;
+}
+function erroEm(campo, texto){ mostra("form-erro", texto); $(campo).focus({ preventScroll:true }); return null; }
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault(); mostra("form-erro");
+  const dados = leForm();
+  if (!dados) return;
+  await ocupado($("salvar"), "Salvando…", async () => {
+    const enviadas = [];
+    try {
+      const caminhos = [];
+      for (const f of fotos) {
+        if (f.caminho) { caminhos.push(f.caminho); continue; }
+        const caminho = crypto.randomUUID() + ".jpg";
+        ok(await sb.storage.from(BALDE).upload(caminho, f.blob, { contentType:"image/jpeg", cacheControl:"31536000" }));
+        enviadas.push(caminho); caminhos.push(caminho);
+      }
+      dados.fotos = caminhos;
+      const t = sb.from("imoveis");
+      ok(await (editando ? t.update(dados).eq("id", editando.id) : t.insert(dados)).select().single());
+    } catch (er) {
+      await apagaFotos(enviadas).catch(() => {});
+      return mostra("form-erro", explica(er));
+    }
+    // Daqui em diante já está salvo.
+    mudou = false;
+    if (editando) await apagaFotos(editando.fotos.filter(p => !dados.fotos.includes(p))).catch(() => {});
+    secao("tela-lista");
+    try { await carrega(); mostra("aviso", dados.publicado ? `${dados.nome} está salvo e no site.` : `${dados.nome} está guardado, fora do site.`, true); }
+    catch { mostra("aviso", "O imóvel foi salvo, mas a lista não atualizou. Recarregue a página."); }
+  });
+});
+
+/* ---------- senha ---------- */
+$("abrir-senha").onclick = () => { if (podeSair()) { mudou = false; $("form-senha").reset(); mostra("senha-erro"); mostra("aviso"); secao("tela-senha"); } };
+$("senha-cancelar").onclick = () => secao("tela-lista");
+$("form-senha").addEventListener("submit", e => {
+  e.preventDefault(); mostra("senha-erro");
+  ocupado(e.submitter || e.target.querySelector(".main"), "Salvando…", async () => {
+    const atual = await sb.auth.signInWithPassword({ email:emailLogado, password:$("senha-atual").value });
+    if (atual.error) return mostra("senha-erro", /invalid login/i.test(atual.error.message) ? "A senha atual está incorreta." : explica(atual.error));
+    const r = await sb.auth.updateUser({ password:$("senha-nova").value });
+    if (r.error) return mostra("senha-erro", /different from the old/i.test(r.error.message) ? "A senha nova precisa ser diferente da atual." : explica(r.error));
+    $("form-senha").reset(); secao("tela-lista"); mostra("aviso", "Senha trocada.", true);
+  });
+});
+
+inicia();
+</script>
+</body>
+</html>

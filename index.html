@@ -126,6 +126,11 @@
   .step p{color:var(--muted);font-size:.88rem}
 
   /* Imóveis */
+  .thumb .passa{position:absolute;z-index:2;top:50%;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:rgba(22,17,14,.72);color:var(--cream);font:500 1.5rem/1 var(--sans);cursor:pointer}
+  .thumb .passa:hover{background:var(--bg)}
+  .thumb .antes{left:10px}.thumb .depois{right:10px}
+  .thumb .conta{position:absolute;z-index:2;right:14px;bottom:14px;font-size:.78rem;font-weight:500;font-variant-numeric:lining-nums tabular-nums;color:var(--cream)}
+  .filters[hidden],.chip[hidden]{display:none}
   .listings{background:var(--bg-2)}
   .prop{padding:0;overflow:hidden;display:flex;flex-direction:column}
   .prop .thumb{aspect-ratio:16/11;position:relative;display:grid;place-items:center;background:
@@ -147,7 +152,6 @@
   .prop .thumb .price{position:absolute;z-index:1;left:16px;bottom:12px;font-family:var(--sans);font-variant-numeric:lining-nums tabular-nums;font-size:1.3rem;font-weight:600;color:var(--cream);line-height:1}
   .prop .thumb .price small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);font-weight:500;margin-bottom:4px}
   .prop .desc{color:var(--muted);font-size:.88rem;margin-bottom:16px}
-  .demo-note{font-size:.72rem;letter-spacing:.06em;color:var(--muted);opacity:.75;margin-top:.6rem}
   .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:2.2rem}
   .chip{background:transparent;border:1px solid var(--line);color:var(--muted);font:500 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:.6rem 1.1rem;border-radius:99px;cursor:pointer;transition:.2s}
   .chip:hover{border-color:var(--gold);color:var(--gold)}
@@ -435,7 +439,6 @@
       <h2>Imóveis em destaque</h2>
       <div class="rule"></div>
       <p class="lead">Uma seleção de imóveis que eu acompanho de perto. Não encontrou o que procura? Me chama que eu busco para você.</p>
-      <p class="demo-note">Anúncios ilustrativos: imóveis, valores e fotos são exemplos.</p>
     </div>
     <div class="filters reveal" role="tablist" aria-label="Filtrar imóveis">
       <button class="chip on" data-f="todos">Todos</button>
@@ -445,6 +448,7 @@
       <button class="chip" data-f="casa">Casas</button>
     </div>
     <div class="grid-3" id="lista-imoveis"></div>
+    <p class="lead center" id="imoveis-aviso" style="margin-inline:auto" role="status" hidden></p>
     <div class="center" style="margin-top:2.6rem"><a class="btn btn-gold js-wa" href="#" data-msg="Olá, Iza! Não encontrei no site o imóvel que procuro. Pode me ajudar?"><svg><use href="#i-wa"/></svg>Quero que a Iza busque para mim</a></div>
   </div>
 </section>
@@ -568,7 +572,7 @@
       <a href="#" class="js-insta" aria-label="Instagram"><svg><use href="#i-insta"/></svg></a>
       <a href="#" class="js-wa" data-msg="Olá, Iza! Vim pelo seu site." aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
     </div>
-    <p class="credit">© <span id="ano"></span> Iza Caldeira. Todos os direitos reservados. · Fotos ilustrativas: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> · Site feito por <a href="https://mesquitasaas.online" target="_blank" rel="noopener">Mesquita SaaS</a></p>
+    <p class="credit">© <span id="ano"></span> Iza Caldeira. Todos os direitos reservados. · Foto do topo ilustrativa: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> · Site feito por <a href="https://mesquitasaas.online" target="_blank" rel="noopener">Mesquita SaaS</a></p>
   </div>
 </footer>
 
@@ -577,6 +581,7 @@
   <svg><use href="#i-wa"/></svg>
 </a>
 
+<script src="js/config-supabase.js"></script>
 <script>
 /* ===== DADOS DA IZA: preencha aqui e os marcadores somem sozinhos ===== */
 const CONFIG = {
@@ -588,49 +593,42 @@ const CONFIG = {
   email: ""
 };
 
-/* ===== IMÓVEIS: anúncios ilustrativos (trocar pelos imóveis reais da Iza) =====
-   tipo: "planta" | "lancamento" | "pronto" | "casa"   foto: endereço da imagem */
-const U = id => `https://images.unsplash.com/${id}?w=800&q=70&auto=format&fit=crop`;
-const IMOVEIS = [
-  { tipo:"planta", selo:"Na planta", nome:"Residencial Horizonte", local:"Jardim Primavera",
-    desc:"Lazer completo, varanda e entrega prevista para 2028. Entrada facilitada durante a obra.",
-    quartos:"2 quartos", area:"58 m²", vagas:"1 vaga", preco:"R$ 389.000", foto:U("photo-1545324418-cc1a3fa10c00") },
-  { tipo:"lancamento", selo:"Lançamento", nome:"Edifício Mirante", local:"Vila Serena",
-    desc:"Sala ampla com vista aberta, suíte master e acabamento de alto padrão.",
-    quartos:"3 quartos (1 suíte)", area:"92 m²", vagas:"2 vagas", preco:"R$ 690.000", foto:U("photo-1560448204-e02f11c3d0e2") },
-  { tipo:"pronto", selo:"Pronto para morar", nome:"Apartamento Bem-te-vi", local:"Centro",
-    desc:"Reformado, iluminado e pertinho de tudo. É só levar a mudança.",
-    quartos:"2 quartos", area:"64 m²", vagas:"1 vaga", preco:"R$ 420.000", foto:U("photo-1502672260266-1c1ef2d93688") },
-  { tipo:"casa", selo:"Casa em condomínio", nome:"Casa Alto do Lago", local:"Condomínio Alto do Lago",
-    desc:"Piscina, área gourmet e muito espaço para a família em condomínio fechado.",
-    quartos:"4 suítes", area:"320 m²", vagas:"4 vagas", preco:"R$ 2.150.000", foto:U("photo-1600596542815-ffad4c1539a9") },
-  { tipo:"planta", selo:"Ideal para investir", nome:"Studio Up Centro", local:"Centro",
-    desc:"Studio compacto e funcional, ótimo para renda com aluguel de curta temporada.",
-    quartos:"1 quarto", area:"34 m²", vagas:"Sem vaga", preco:"R$ 265.000", foto:U("photo-1522708323590-d24dbb6b0267") },
-  { tipo:"lancamento", selo:"Cobertura", nome:"Cobertura Duplex Solar", local:"Bairro Bela Vista",
-    desc:"Dois andares, terraço privativo e living integrado com painel em madeira.",
-    quartos:"3 suítes", area:"180 m²", vagas:"3 vagas", preco:"R$ 1.480.000", foto:U("photo-1600607687939-ce8a6c25118c") }
-];
+/* ===== IMÓVEIS: vêm do banco (js/config-supabase.js) e são cadastrados em admin.html ===== */
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-document.getElementById("lista-imoveis").innerHTML = IMOVEIS.map(i => `
+function desenhaImoveis(lista){
+  document.getElementById("lista-imoveis").innerHTML = lista.map((i, n) => `
   <article class="card prop" data-tipo="${esc(i.tipo)}">
     <div class="thumb">
-      <img src="${esc(i.foto)}" alt="${esc(i.nome)}" loading="lazy">
+      ${i.fotos[0] ? `<img src="${esc(i.fotos[0])}" alt="${esc(i.nome)}" loading="lazy">` : ""}
       <span class="tag">${esc(i.selo)}</span>
-      <span class="price"><small>${i.tipo === "planta" || i.tipo === "lancamento" ? "A partir de" : "Valor"}</small>${esc(i.preco)}</span>
+      <span class="price"><small>${i.aPartirDe ? "A partir de" : "Valor"}</small>${esc(i.preco)}</span>
+      ${i.fotos.length > 1 ? `<button class="passa antes" data-n="${n}" data-d="-1" aria-label="Foto anterior">‹</button><button class="passa depois" data-n="${n}" data-d="1" aria-label="Próxima foto">›</button><span class="conta">1/${i.fotos.length}</span>` : ""}
     </div>
     <div class="body">
       <span class="loc">${esc(i.local)}</span>
       <h3>${esc(i.nome)}</h3>
       <p class="desc">${esc(i.desc)}</p>
       <div class="specs">
-        <span><svg><use href="#i-bed"/></svg>${esc(i.quartos)}</span>
-        <span><svg><use href="#i-area"/></svg>${esc(i.area)}</span>
-        <span><svg><use href="#i-car"/></svg>${esc(i.vagas)}</span>
+        ${i.quartos ? `<span><svg><use href="#i-bed"/></svg>${esc(i.quartos)}</span>` : ""}
+        ${i.area ? `<span><svg><use href="#i-area"/></svg>${esc(i.area)}</span>` : ""}
+        ${i.vagas ? `<span><svg><use href="#i-car"/></svg>${esc(i.vagas)}</span>` : ""}
       </div>
       <a class="btn btn-ghost js-wa" href="#" data-msg="Olá, Iza! Tenho interesse no imóvel ${esc(i.nome)} (${esc(i.local)}) que vi no seu site.">Quero saber mais</a>
     </div>
   </article>`).join("");
+  document.querySelectorAll("#lista-imoveis .passa").forEach(b => b.addEventListener("click", () => {
+    const thumb = b.parentElement, fotos = lista[b.dataset.n].fotos;
+    const atual = (Number(thumb.dataset.foto || 0) + Number(b.dataset.d) + fotos.length) % fotos.length;
+    thumb.dataset.foto = atual;
+    thumb.querySelector("img").src = fotos[atual];
+    thumb.querySelector(".conta").textContent = `${atual + 1}/${fotos.length}`;
+  }));
+  // Só mostra o filtro dos tipos que têm imóvel
+  document.querySelectorAll(".chip").forEach(c =>
+    c.hidden = c.dataset.f !== "todos" && !lista.some(i => i.tipo === c.dataset.f));
+  document.querySelector(".filters").hidden = !lista.length;
+  ligaWhats();
+}
 document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
   document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
   document.querySelectorAll("#lista-imoveis .prop").forEach(p =>
@@ -649,10 +647,48 @@ function waLink(msg){
   const base = CONFIG.whatsapp ? "https://wa.me/" + CONFIG.whatsapp : "https://wa.me/";
   return base + "?text=" + encodeURIComponent(msg);
 }
-document.querySelectorAll(".js-wa").forEach(a => {
-  a.href = waLink(a.dataset.msg || "Olá, Iza!");
-  a.target = "_blank"; a.rel = "noopener";
-});
+function ligaWhats(){
+  document.querySelectorAll(".js-wa").forEach(a => {
+    a.href = waLink(a.dataset.msg || "Olá, Iza!");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+}
+ligaWhats();
+
+// Imóveis publicados no banco
+const plural = (n, um, varios) => n === 1 ? "1 " + um : n + " " + varios;
+const TIPOS = { planta:"Na planta", lancamento:"Lançamento", pronto:"Pronto para morar", casa:"Casa" };
+function doBanco(i, url){
+  const q = i.quartos, s = i.suites;
+  return {
+    tipo:i.tipo, selo:i.selo || TIPOS[i.tipo], nome:i.nome, local:i.local, desc:i.descricao,
+    quartos: q === null ? "" : q === 0 ? "Sem quarto separado" : s === q ? plural(s, "suíte", "suítes")
+      : plural(q, "quarto", "quartos") + (s ? ` (${plural(s, "suíte", "suítes")})` : ""),
+    area: i.area === null ? "" : Number(i.area).toLocaleString("pt-BR") + " m²",
+    vagas: i.vagas === null ? "" : i.vagas === 0 ? "Sem vaga" : plural(i.vagas, "vaga", "vagas"),
+    preco: i.preco === null ? "Sob consulta" : Number(i.preco).toLocaleString("pt-BR", { style:"currency", currency:"BRL", minimumFractionDigits: i.preco % 1 ? 2 : 0 }),
+    aPartirDe: i.a_partir_de && i.preco !== null,
+    fotos: i.fotos.map(f => `${url}/storage/v1/object/public/imoveis/${f}`)
+  };
+}
+(async () => {
+  const { url, chave } = window.CONFIG_SUPABASE || {};
+  const aviso = t => { const a = document.getElementById("imoveis-aviso"); a.textContent = t; a.hidden = !t; };
+  document.querySelector(".filters").hidden = true;
+  aviso("Carregando imóveis…");
+  try {
+    if (!url || !chave) throw new Error("js/config-supabase.js sem endereço ou chave");
+    const campos = "nome,tipo,selo,local,descricao,quartos,suites,vagas,area,preco,a_partir_de,fotos";
+    const r = await fetch(`${url}/rest/v1/imoveis?select=${campos}&publicado=is.true&order=destaque.desc,criado_em.desc`, { headers:{ apikey:chave } });
+    if (!r.ok) throw new Error(r.status);
+    const lista = await r.json();
+    desenhaImoveis(lista.map(i => doBanco(i, url)));
+    aviso(lista.length ? "" : "Estou preparando novos imóveis para mostrar aqui. Me diga o que você procura e eu busco para você.");
+  } catch (e) {
+    console.error("Imóveis não carregaram:", e);
+    aviso("Os imóveis não carregaram agora. Me chame no WhatsApp que eu envio as opções.");
+  }
+})();
 document.querySelectorAll(".js-insta").forEach(a => {
   if (CONFIG.instagram) { a.href = "https://instagram.com/" + CONFIG.instagram; a.target = "_blank"; a.rel = "noopener"; }
 });
