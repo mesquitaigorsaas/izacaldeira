@@ -43,6 +43,8 @@
   /* Marcador de conteúdo que a Iza precisa enviar */
   .ph{background:rgba(216,180,140,.12);border:1px dashed var(--gold);color:var(--gold-2);border-radius:6px;padding:0 .35em;font-style:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
   .hero-grid>*,.about-grid>*,.diff-grid>*,.contact-grid>*{min-width:0}
+  [data-se][hidden]{display:none!important}
+  [data-ph="email"]{overflow-wrap:anywhere}
   .ph-tag{display:inline-block;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;border:1px dashed var(--gold);color:var(--gold);border-radius:99px;padding:.2rem .65rem;margin-bottom:.9rem}
 
   /* Botões */
@@ -331,7 +333,7 @@
         <a class="btn btn-gold js-wa" href="#" data-msg="Olá, Iza! Vim pelo seu site e quero encontrar o imóvel ideal."><svg><use href="#i-wa"/></svg>Falar no WhatsApp</a>
         <a class="btn btn-ghost" href="#imoveis">Ver imóveis</a>
       </div>
-      <p class="creci">CRECI <span class="ph" data-ph="creci">[nº a informar]</span> · <span class="ph" data-ph="cidade">[cidade/região]</span></p>
+      <p class="creci"><span data-se="creci" hidden>CRECI <span class="ph" data-ph="creci">[nº a informar]</span> · </span><span class="ph" data-ph="cidade">[cidade/região]</span></p>
       <div class="perks">
         <div class="perk"><svg><use href="#i-pin"/></svg>Atendimento personalizado</div>
         <div class="perk"><svg><use href="#i-chat"/></svg>Tire suas dúvidas</div>
@@ -361,7 +363,7 @@
       <h2>Comprar um imóvel é abrir um <span class="script" style="font-size:1.25em">novo capítulo</span></h2>
       <div class="rule"></div>
       <p>Sou corretora de imóveis e acredito que cada compra carrega uma história: o primeiro apartamento, a família que cresceu, o investimento para o futuro. Meu trabalho é entender a sua e encontrar o imóvel que combina com ela.</p>
-      <p><span class="ph-tag">Texto a confirmar com a Iza</span><br>Atuo em <span class="ph" data-ph="cidade">[cidade/região]</span> há <span class="ph">[X anos]</span>, com foco em <span class="ph">[ex.: lançamentos e apartamentos na planta]</span>.</p>
+      <p><span class="ph-tag">Texto a confirmar com a Iza</span><br>Atuo em <span class="ph" data-ph="cidade">[cidade/região]</span>, com foco em apartamentos na planta, lançamentos e imóveis à venda.</p>
       <ul class="checks">
         <li><svg><use href="#i-check"/></svg>Atendimento individual e sem pressa</li>
         <li><svg><use href="#i-check"/></svg>Explicação clara de cada etapa</li>
@@ -532,7 +534,7 @@
       <p class="lead">Me conte um pouco do que você procura. Eu respondo pessoalmente, pelo WhatsApp.</p>
       <ul class="info">
         <li><span class="icon-circle"><svg><use href="#i-wa"/></svg></span><div><small>WhatsApp</small><span class="ph" data-ph="telefone">[(00) 00000-0000]</span></div></li>
-        <li><span class="icon-circle"><svg><use href="#i-insta"/></svg></span><div><small>Instagram</small><span class="ph" data-ph="instagram">[@perfil]</span></div></li>
+        <li data-se="instagram" hidden><span class="icon-circle"><svg><use href="#i-insta"/></svg></span><div><small>Instagram</small><span class="ph" data-ph="instagram">[@perfil]</span></div></li>
         <li><span class="icon-circle"><svg><use href="#i-mail"/></svg></span><div><small>E-mail</small><span class="ph" data-ph="email">[email@exemplo.com]</span></div></li>
         <li><span class="icon-circle"><svg><use href="#i-pin"/></svg></span><div><small>Região de atuação</small><span class="ph" data-ph="cidade">[cidade/região]</span></div></li>
       </ul>
@@ -569,9 +571,9 @@
 
 <footer>
   <div class="wrap foot">
-    <a href="#inicio" class="brand"><span class="name">Iza Caldeira</span><small>Corretora de Imóveis · CRECI <span class="ph" data-ph="creci">[nº]</span></small></a>
+    <a href="#inicio" class="brand"><span class="name">Iza Caldeira</span><small>Corretora de Imóveis<span data-se="creci" hidden> · CRECI <span class="ph" data-ph="creci">[nº]</span></span></small></a>
     <div class="socials">
-      <a href="#" class="js-insta" aria-label="Instagram"><svg><use href="#i-insta"/></svg></a>
+      <a href="#" class="js-insta" data-se="instagram" hidden aria-label="Instagram"><svg><use href="#i-insta"/></svg></a>
       <a href="#" class="js-wa" data-msg="Olá, Iza! Vim pelo seu site." aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
     </div>
     <p class="credit">© <span id="ano"></span> Iza Caldeira. Todos os direitos reservados. · Foto do topo ilustrativa: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> · Site feito por <a href="https://mesquitasaas.online" target="_blank" rel="noopener">Mesquita SaaS</a></p>
@@ -590,10 +592,10 @@
 const CONFIG = {
   whatsapp: "5531993051581",   // só números, com DDI e DDD. Ex.: "5531999999999"
   telefone: "(31) 99305-1581",   // como aparece na tela. Ex.: "(31) 99999-9999"
-  creci: "",      // Ex.: "12345-F"
-  cidade: "",     // Ex.: "Belo Horizonte e região"
-  instagram: "",  // sem o @. Ex.: "izacaldeira.imoveis"
-  email: ""
+  creci: "",      // Ex.: "12345-F". Em branco, não aparece no site
+  cidade: "Belo Horizonte e Região Metropolitana",     // Ex.: "Belo Horizonte e região"
+  instagram: "",  // sem o @. Ex.: "izacaldeira.imoveis". Em branco, não aparece no site
+  email: "izacaldeira.direcionalvendas@gmail.com"
 };
 
 /* ===== IMÓVEIS: vêm do banco (js/config-supabase.js) e são cadastrados em admin.html ===== */
@@ -639,6 +641,7 @@ document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () =
 }));
 
 // Troca os marcadores pelos dados preenchidos
+document.querySelectorAll("[data-se]").forEach(el => el.hidden = !CONFIG[el.dataset.se]);
 document.querySelectorAll("[data-ph]").forEach(el => {
   const k = el.dataset.ph;
   let v = CONFIG[k];
