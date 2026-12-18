@@ -312,7 +312,7 @@
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#servicos">Serviços</a></li>
       <li><a href="#imoveis">Imóveis</a></li>
-      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li data-se="depoimentos" hidden><a href="#depoimentos">Depoimentos</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
     <a class="btn btn-gold js-wa" href="#" data-msg="Olá, Iza! Vim pelo seu site e gostaria de conversar sobre imóveis."><svg><use href="#i-wa"/></svg>WhatsApp</a>
@@ -477,7 +477,7 @@
 </section>
 
 <!-- DEPOIMENTOS -->
-<section class="testimonials" id="depoimentos">
+<section class="testimonials" id="depoimentos" data-se="depoimentos" hidden>
   <div class="wrap">
     <div class="center reveal">
       <span class="eyebrow">Quem já realizou</span>
@@ -595,7 +595,8 @@ const CONFIG = {
   creci: "",      // Ex.: "12345-F". Em branco, não aparece no site
   cidade: "Belo Horizonte e Região Metropolitana",     // Ex.: "Belo Horizonte e região"
   instagram: "",  // sem o @. Ex.: "izacaldeira.imoveis". Em branco, não aparece no site
-  email: "izacaldeira.direcionalvendas@gmail.com"
+  email: "izacaldeira.direcionalvendas@gmail.com",
+  depoimentos: false   // true mostra a seção e o item do menu. Antes, trocar os textos de exemplo pelos reais
 };
 
 /* ===== IMÓVEIS: vêm do banco (js/config-supabase.js) e são cadastrados em admin.html ===== */
