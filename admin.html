@@ -114,6 +114,7 @@
     <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
     <div class="field"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required></div>
     <button class="btn main" style="width:100%">Entrar</button>
+    <a class="btn" href="./" style="width:100%;margin-top:.7rem">Voltar para o site</a>
   </form>
 </section>
 
@@ -221,7 +222,7 @@ const $ = id => document.getElementById(id);
 const CFG = window.CONFIG_SUPABASE || {};
 const TIPOS = { planta:"Na planta", lancamento:"Lançamento", pronto:"Pronto para morar", casa:"Casa" };
 const BALDE = "imoveis", MAX_FOTOS = 10;
-let sb, imoveis = [], editando = null, fotos = [], mudou = false, emailLogado = "";
+let sb, imoveis = [], editando = null, fotos = [], mudou = false, saindo = false, emailLogado = "";
 
 /* ---------- utilidades ---------- */
 function tela(id){ ["tela-login","tela-aviso","painel"].forEach(t => $(t).hidden = t !== id); }
@@ -262,7 +263,7 @@ async function inicia(){
   sb = window.supabase.createClient(CFG.url, CFG.chave);
   const { data } = await sb.auth.getSession();
   if (data.session) await entra(data.session); else tela("tela-login");
-  sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_OUT") { mudou = false; tela("tela-login"); } });
+  sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_OUT" && !saindo) { mudou = false; tela("tela-login"); } });
 }
 function avisoTela(titulo, texto, sair){
   $("aviso-titulo").textContent = titulo; $("aviso-texto").textContent = texto;
@@ -286,7 +287,15 @@ $("form-login").addEventListener("submit", e => {
   });
 });
 const podeSair = () => !mudou || confirm("Sair sem salvar o que você mudou?");
-async function sair(){ if (podeSair()) { mudou = false; await sb.auth.signOut({ scope:"local" }); tela("tela-login"); } }
+async function sair(){
+  if (!podeSair()) return;
+  mudou = false; saindo = true;
+  const { error } = await sb.auth.signOut({ scope:"local" });
+  if (!error) return location.href = "./";
+  saindo = false;
+  const texto = "Você ainda não saiu. " + explica(error);
+  if ($("painel").hidden) $("aviso-texto").textContent = texto; else mostra("aviso", texto);
+}
 $("sair").onclick = sair; $("aviso-sair").onclick = sair;
 
 /* ---------- lista ---------- */
